@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music API Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, button { margin: 5px 0; }
+    pre { background: #f4f4f4; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<h1>Music API Test</h1>
+
+<h2>Fetch All Songs</h2>
+<button onclick="fetchSongs()">Fetch Songs</button>
+<pre id="outputAll"></pre>
+
+<h2>Fetch Song by ID</h2>
+<input type="number" id="songId" placeholder="Enter Song ID">
+<button onclick="fetchSongById()">Fetch Song</button>
+<pre id="outputById"></pre>
+
+<h2>Add Comment</h2>
+<input type="number" id="commentSongId" placeholder="Song ID">
+<input type="text" id="commentText" placeholder="Your Comment">
+<button onclick="addComment()">Add Comment</button>
+<pre id="outputComment"></pre>
+
+<script>
+const API_URL = "http://localhost/musicapi/songs";
+
+function fetchSongs() {
+  fetch(API_URL)
+    .then(res => res.json())
+    .then(data => document.getElementById('outputAll').innerText = JSON.stringify(data, null, 2))
+    .catch(err => console.error(err));
+}
+
+function fetchSongById() {
+  const id = document.getElementById('songId').value;
+  fetch(`${API_URL}/${id}`)
+    .then(res => res.json())
+    .then(data => document.getElementById('outputById').innerText = JSON.stringify(data, null, 2))
+    .catch(err => console.error(err));
+}
+
+function addComment() {
+  const id = document.getElementById('commentSongId').value;
+  const comment = document.getElementById('commentText').value;
+
+  fetch(`${API_URL}/${id}/comment`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ comment })
+  })
+  .then(res => res.json())
+  .then(data => document.getElementById('outputComment').innerText = JSON.stringify(data, null, 2))
+  .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>

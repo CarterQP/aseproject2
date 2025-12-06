@@ -1,0 +1,23 @@
+# Laravel
+/vendor
+/node_modules
+/.env
+/storage/*.key
+/public/storage
+/public/hot
+/public/mix-manifest.json
+
+# Logs & caches
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# Hugo
+/musicapidocumentation/public
+/musicapidocumentation/resources/_gen
+/musicapidocumentation/themes/**/node_modules
+
+# System files
+.DS_Store
+Thumbs.db
